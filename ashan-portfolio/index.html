@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashan Handpangoda | Biomedical Technology Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (Blue & Light Green Theme) --- */
+        :root {
+            /* Backgrounds: Deep Cyber Blues */
+            --bg-dark: #0a0f1c;       /* Deepest Navy */
+            --bg-card: #111a2f;       /* Dark Slate Blue */
+            --bg-card-hover: #1e293b; /* Lighter Slate */
+            
+            /* Accents: Cyber Blue & Neon Green */
+            --primary: #0ea5e9;       /* Sky Blue */
+            --accent: #84cc16;        /* Neon Light Green */
+            --glow: #22d3ee;          /* Cyan Glow */
+            
+            /* Text */
+            --text-main: #f1f5f9;     /* Slate 100 */
+            --text-muted: #94a3b8;    /* Slate 400 */
+            
+            /* Borders & Shadows */
+            --border-glass: rgba(14, 165, 233, 0.2);
+            --shadow-glow: 0 0 25px rgba(14, 165, 233, 0.15);
+            --gradient-main: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-text: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(132, 204, 22, 0.05) 0%, transparent 20%);
+        }
+
+        /* --- GRADIENT SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(132, 204, 22, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient-main);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* Background animated blobs - UPDATED COLORS */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--primary);
+            top: 15%;
+            left: -10%;
+        }
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: var(--accent);
+            bottom: 5%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(132, 204, 22, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: var(--bg-dark);
+            border: none;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(132, 204, 22, 0.6);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .btn-outline:hover {
+            background: rgba(14, 165, 233, 0.2);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Profile Image Container */
+        .hero-image {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-box {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%; /* Changed from hexagon to circle for smoother look */
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 50px rgba(14, 165, 233, 0.3);
+            position: relative;
+            z-index: 2;
+            background: #000;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed var(--accent);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+            z-index: 1;
+        }
+
+        .orbit::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .section-header h2 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- NEW SECTION: COMPETENCIES (Subjects) --- */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .comp-card {
+            background: rgba(17, 26, 47, 0.8);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .comp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .comp-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .comp-card:hover::before {
+            opacity: 1;
+        }
+
+        .comp-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .comp-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .comp-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- AI GALLERY SECTION (Modified) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            transition: 0.4s;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .ai-image-container {
+            width: 100%;
+            height: 250px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* CSS to simulate AI image generation effect */
+        .ai-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: 0.5s;
+            /* In a real scenario, these would be the AI generated images */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ai-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            border: 1px solid var(--accent);
+            z-index: 2;
+        }
+
+        .gallery-overlay {
+            background: var(--bg-card-hover);
+            padding: 20px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .gallery-overlay h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT & CV SECTION --- */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: rgba(17, 26, 47, 0.7);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+            position: relative;
+        }
+        
+        /* Decoration for about */
+        .about-container::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            border-right: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            border-radius: 0 0 20px 0;
+        }
+
+        .about-text h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- ROBOTIC UI ELEMENT (ANIMATED) --- */
+        /* This is a CSS-only 3D Robot representation */
+        .robot-container {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 60px;
+            height: 80px;
+            z-index: 9998;
+            pointer-events: none; /* Let clicks pass through */
+            animation: floatRobot 4s ease-in-out infinite;
+        }
+
+        .robot-head {
+            width: 40px;
+            height: 30px;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            position: absolute;
+            top: 0;
+            left: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .eye {
+            width: 8px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: blink 3s infinite;
+        }
+
+        .robot-body {
+            width: 30px;
+            height: 30px;
+            background: #0f172a;
+            border: 1px solid var(--text-muted);
+            border-radius: 5px;
+            position: absolute;
+            top: 35px;
+            left: 15px;
+        }
+
+        .robot-scanner {
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            position: absolute;
+            top: 10%;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes floatRobot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes blink {
+            0%, 90% { opacity: 1; height: 4px; }
+            95% { opacity: 0; height: 0; }
+            100% { opacity: 1; height: 4px; }
+        }
+
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+
+        /* --- CHATBOT (Updated Theme) --- */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(132, 204, 22, 0.4);
+            transition: 0.3s;
+            position: relative;
+        }
+        
+        .chat-toggle::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            animation: ripple 1.5s infinite;
+        }
+        
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .chat-toggle i {
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 320px;
+            height: 450px;
+            background: rgba(17, 26, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+        }
+
+        .chat-header {
+            background: var(--bg-dark);
+            padding: 15px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 85%;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .bot-msg {
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            align-self: flex-start;
+            border-top-left-radius: 0;
+            color: var(--text-main);
+        }
+
+        .user-msg {
+            background: var(--gradient-main);
+            color: var(--bg-dark);
+            font-weight: 600;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        .chat-input {
+            padding: 15px;
+            background: var(--bg-dark);
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        
+        .chat-input input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-input button {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        
+        .chat-input button:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                height: auto;
+                padding-top: 120px;
+                padding-bottom: 50px;
+            }
+            
+            .hero-content {
+                margin-top: 40px;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .img-box {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+            
+            .about-container {
+                flex-direction: column;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-microchip"></i>
+            Bio<span>Tech</span>.Ashan
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#ai-gallery">AI Gallery</a>
+            <a href="#competencies">Competencies</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle"><i class="fas fa-dna"></i> Biomedical Technology Undergraduate</span>
+            <h1 class="hero-title">Innovating Health with <br><span>Artificial Intelligence</span></h1>
+            <p class="hero-desc">Focusing on Biomaterials, Biomechanics, and Human Biology to create the next generation of healthcare solutions using smart systems.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary">Contact Me</a>
+                <a href="Profecv.pdf" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-eye"></i> Preview CV
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="orbit"></div>
+            <div class="img-box">
+                <img src="ashan.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Ashan+H&background=0ea5e9&color=fff&size=512'" alt="Ashan Handpangoda">
+            </div>
+        </div>
+        
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <h2>About <span>Me</span></h2>
+        </div>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>H.G.A.K. Handpangoda</h3>
+                <p>I am a dedicated undergraduate at Gampaha Wickramarachchi University of Indigenous Medicine, specializing in Biomedical Technology. My passion lies in bridging the gap between biological systems and engineering principles to improve patient care.</p>
+                <br>
+                <p>With a foundation in English (Diploma from B.A.E Institute) and Graphic Design, I combine technical knowledge with creative communication skills.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h4>03+</h4>
+                        <p>Years Study</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>05+</h4>
+                        <p>Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>08+</h4>
+                        <p>Subjects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-gallery">
+        <div class="section-header">
+            <h2>AI Generated <span>Concepts</span></h2>
+            <p>Exploring the intersection of Biology and Artificial Intelligence through generative art.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="ai-image-container">
+                    <div class="ai-tag">AI Generated</div>
+                    <div class="ai-placeholder" style="background-image: url('https://images.unsplash.com/photo-1555616635-64018b395895?auto=format&fit=crop&q=80&w=400');"></div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Neural Networks</h3>
+                    <p>Visualizing biological synapses using AI algorithms.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="ai-image-container">
+                    <div class="ai-tag">AI Generated</div>
+                    <div class="ai-placeholder" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=400');"></div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>AI Prosthetics</h3>
+                    <p>Generative designs for future limbs and interfaces.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="ai-image-container">
+                    <div class="ai-tag">AI Generated</div>
+                    <div class="ai-placeholder" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=400');"></div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Bio-Chips</h3>
+                    <p>Silicon and cell integration concepts generated by Midjourney.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="competencies">
+        <div class="section-header">
+            <h2>Subject <span>Competencies</span></h2>
+            <p>Core academic areas and specialized fields covered during my degree.</p>
+        </div>
+        
+        <div class="competencies-grid">
+            <div class="comp-card">
+                <i class="fas fa-microscope comp-icon"></i>
+                <h3>Biomedical Technology</h3>
+                <p>Instrumentation, diagnostics, and therapeutic equipment principles.</p>
+            </div>
+            
+            <div class="comp-card">
+                <i class="fas fa-briefcase-medical comp-icon"></i>
+                <h3>Medical Science</h3>
+                <p>Clinical correlations and understanding disease pathologies.</p>
+            </div>
+            
+            <div class="comp-card">
+                <i class="fas fa-heartbeat comp-icon"></i>
+                <h3>Health Science</h3>
+                <p>Public health, epidemiology, and healthcare systems management.</p>
+            </div>
+            
+            <div class="comp-card">
+                <i class="fas fa-walking comp-icon"></i>
+                <h3>Anatomy & Physiology</h3>
+                <p>Structure and function of the human body systems.</p>
+            </div>
+            
+            <div class="comp-card">
+                <i class="fas fa-leaf comp-icon"></i>
+                <h3>Plantation Tissue Culture</h3>
+                <p>In-vitro cultivation and cellular biology techniques.</p>
+            </div>
+            
+            <div class="comp-card">
+                <i class="fas fa-laptop-code comp-icon"></i>
+                <h3>ICT & Electronics</h3>
+                <p>Circuit design, embedded systems, and computing logic.</p>
+            </div>
+
+            <div class="comp-card">
+                <i class="fas fa-photo-video comp-icon"></i>
+                <h3>Digital Media</h3>
+                <p>Multimedia presentation and visual communication in science.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Technical <span>Skills</span></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="padding: 30px; text-align: center;">
+                <i class="fas fa-flask" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"></i>
+                <h3 style="color: var(--text-main)">Biochemistry</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Lab analysis & molecular interactions.</p>
+            </div>
+            <div class="gallery-item" style="padding: 30px; text-align: center;">
+                <i class="fas fa-bone" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3 style="color: var(--text-main)">Biomechanics</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Movement analysis & implant design.</p>
+            </div>
+            <div class="gallery-item" style="padding: 30px; text-align: center;">
+                <i class="fas fa-pencil-ruler" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"></i>
+                <h3 style="color: var(--text-main)">Graphic Design</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Visual communication & UI layouts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>Featured <span>Projects</span></h2>
+            <p>Engineering solutions bridging hardware and healthcare.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" style="border: 1px solid var(--border-glass);">
+                <div style="width:100%; height:220px; background: #0b1120; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+                    <i class="fas fa-heartbeat" style="font-size: 4rem; color: #ef4444; animation: beat 1.5s infinite;"></i>
+                    <div style="margin-top: 15px; font-family: monospace; color: var(--primary); font-size: 0.8rem;">
+                        > AnalogRead(A0);<br>> BPM: 72
+                    </div>
+                </div>
+                
+                <div style="padding: 25px;">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">VitalSense Monitor</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                        A microcontroller-based system designed to track real-time heart rate variability. 
+                        Uses photoplethysmography (PPG) to detect blood volume changes.
+                    </p>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span style="background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">Arduino</span>
+                        <span style="background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">C++</span>
+                        <span style="background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">Sensors</span>
+                    </div>
+
+                    <button onclick="downloadProject()" class="btn btn-outline" style="margin-top: 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-download"></i> Download Source Code
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div style="width:100%; height:220px; background: #1e293b; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-hand-paper" style="font-size: 3rem; color: var(--text-muted); opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <h3 style="color: var(--text-main);">Smart Prosthetic (Concept)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                        Researching EMG muscle signal processing for non-invasive prosthetic control utilizing AI pattern recognition.
+                    </p>
+                    <a href="#contact" class="btn btn-primary" style="font-size: 0.8rem;">Request Info</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In <span>Touch</span></h2>
+        </div>
+        <div class="about-container" style="justify-content: center; text-align: center; flex-direction: column;">
+            <p>I am open to research collaborations and internships.</p>
+            <h3 style="color: var(--primary); margin: 20px 0;">kavishkaashan636@gmail.com</h3>
+            <p>074-054-5805</p>
+            <div class="btn-group" style="margin-top: 20px;">
+                <a href="https://www.facebook.com/share/16mBMtDEFh/" target="_blank" class="btn btn-outline"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://github.com/ashan123276" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i></a>
+                <a href="mailto:kavishkaashan636@gmail.com" class="btn btn-primary">Send Email</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="robot-container">
+        <div class="robot-head">
+            <div class="robot-eyes">
+                <div class="eye"></div>
+                <div class="eye"></div>
+            </div>
+        </div>
+        <div class="robot-body">
+            <div class="robot-scanner"></div>
+        </div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4><i class="fas fa-robot"></i> Ashan's AI Assistant</h4>
+                <i class="fas fa-times" id="closeChat" style="cursor: pointer; color: var(--text-muted);"></i>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-msg">
+                    Hi! I'm an AI assistant. Ask me about Ashan's Biomedical projects, competencies, or request his CV.
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Type a message...">
+                <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; border-top: 1px solid var(--border-glass); color: var(--text-muted); font-size: 0.9rem; background: var(--bg-card);">
+        <p>&copy; 2024 Ashan Handpangoda. Powered by AI & Biomedical Tech.</p>
+    </footer>
+
+    <style>
+        @keyframes beat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+    </style>
+
+    <script>
+        // Chatbot Logic
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const chatBody = document.getElementById('chatBody');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.style.display = 'flex';
+            chatToggle.style.display = 'none';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+            chatToggle.style.display = 'flex';
+        });
+
+        function handleChat() {
+            const msg = userInput.value.trim();
+            if (!msg) return;
+
+            // User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-msg';
+            userDiv.textContent = msg;
+            chatBody.appendChild(userDiv);
+            userInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Bot Response Simulation
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-msg';
+                const lowerMsg = msg.toLowerCase();
+
+                if (lowerMsg.includes('cv') || lowerMsg.includes('resume')) {
+                    botDiv.innerHTML = 'You can download my CV <a href="Profecv.pdf" target="_blank" style="color:var(--accent); text-decoration:underline;">here</a>.';
+                } else if (lowerMsg.includes('education') || lowerMsg.includes('study')) {
+                    botDiv.textContent = "Ashan is studying Biomedical Technology at Gampaha Wickramarachchi University, covering subjects like Medical Science and ICT.";
+                } else if (lowerMsg.includes('project') || lowerMsg.includes('ai')) {
+                    botDiv.textContent = "Check out the AI Gallery for concepts, or the Featured Projects section for the VitalSense Monitor!";
+                } else if (lowerMsg.includes('contact') || lowerMsg.includes('email')) {
+                    botDiv.textContent = "You can email him at kavishkaashan636@gmail.com";
+                } else if (lowerMsg.includes('robot')) {
+                    botDiv.textContent = "I am the AI interface assistant living on this server!";
+                } else {
+                    botDiv.textContent = "I'm an AI bot. I can tell you Ashan is passionate about Biomaterials and Digital Media!";
+                }
+
+                chatBody.appendChild(botDiv);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 800);
+        }
+
+        sendBtn.addEventListener('click', handleChat);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChat();
+        });
+
+        // Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'var(--bg-card)';
+                navLinks.style.width = '100%';
+                navLinks.style.padding = '20px';
+                navLinks.style.zIndex = '999';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.5)';
+            }
+        });
+
+        // Download Project Function
+        function downloadProject() {
+            const codeContent = `/*
+ * Project: VitalSense Heart Rate Monitor
+ * Author: Ashan Handpangoda
+ * University: Gampaha Wickramarachchi University
+ * Description: 
+ * This code reads analog data from a Pulse Sensor connected to Pin A0.
+ * It calculates a threshold to determine a heartbeat and flashes an LED.
+ */
+
+int pulsePin = 0;       
+int blinkPin = 13;      
+int signalValue = 0;    
+int threshold = 550;    
+
+void setup() {
+  pinMode(blinkPin, OUTPUT);
+  Serial.begin(9600);   
+}
+
+void loop() {
+  signalValue = analogRead(pulsePin);  
+  
+  // Output for Serial Plotter
+  Serial.print("Signal:");
+  Serial.println(signalValue);
+
+  if(signalValue > threshold){
+    digitalWrite(blinkPin, HIGH);
+  } else {
+    digitalWrite(blinkPin, LOW);
+  }
+  
+  delay(10);
+}`;
+
+            const blob = new Blob([codeContent], { type: 'text/plain' });
+            const anchor = document.createElement('a');
+            anchor.href = URL.createObjectURL(blob);
+            anchor.download = 'VitalSense_Monitor.ino'; 
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+        }
+    </script>
+</body>
+</html>

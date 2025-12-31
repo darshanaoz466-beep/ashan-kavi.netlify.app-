@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashan Handpangoda | Biomedical Technology Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            /* Theme Colors: Light Blue & Yellow */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary-blue: #38bdf8; /* Light Blue */
+            --accent-yellow: #facc15; /* Yellow */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.05);
+            --gradient-main: linear-gradient(135deg, var(--primary-blue), #0ea5e9);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(250, 204, 21, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--bg-dark);
+        }
+
+        section { padding: 100px 0; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--accent-yellow); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-yellow);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* CV Download Tab Styling */
+        .cv-tab {
+            background: rgba(56, 189, 248, 0.1);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-blue);
+        }
+        .cv-tab:hover {
+            background: var(--primary-blue);
+            color: var(--bg-dark) !important;
+        }
+        .cv-tab::after { display: none; }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 100px;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 40%);
+            overflow: hidden;
+        }
+
+        /* Abstract Background Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+        }
+        .shape-1 { width: 400px; height: 400px; background: rgba(56, 189, 248, 0.15); top: -100px; left: -100px; }
+        .shape-2 { width: 300px; height: 300px; background: rgba(250, 204, 21, 0.1); bottom: 50px; right: -50px; }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h3 {
+            font-size: 1.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-img-box {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 4px solid var(--accent-yellow);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            animation: morph 8s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        /* --- COMPETENCIES & SKILLS --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Tag Cloud for Competencies */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary-blue);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .tag:hover {
+            background: var(--primary-blue);
+            color: var(--bg-dark);
+            transform: scale(1.05);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-yellow);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--accent-yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 { margin-bottom: 10px; }
+        .project-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- CONTACT & FEEDBACK FORM --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--primary-blue);
+            color: var(--bg-dark);
+        }
+
+        .feedback-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* --- CHATBOT WIDGET --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: #1e293b;
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary-blue);
+            padding: 15px;
+            color: var(--bg-dark);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .bot-message {
+            background: rgba(255,255,255,0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .user-message {
+            background: var(--accent-yellow);
+            color: var(--bg-dark);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+        
+        .chat-input-area button {
+            background: var(--primary-blue);
+            border: none;
+            color: var(--bg-dark);
+            width: 40px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glass);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-img-box { margin-bottom: 40px; order: -1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Could add mobile menu toggler */
+            .hamburger { display: block; }
+            .chat-window { width: 300px; right: -20px; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">H.G.A.K. <span>Handpangoda</span></div>
+                <div class="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#competencies">Competencies</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="GWU-BHBT-2022-11 Jan 02.pdf" class="cv-tab" download>Download CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h3>Hello, I am</h3>
+                    <h1>H.G.A.K. Handpangoda</h1>
+                    <p>Biomedical Technology Undergraduate & Innovator.<br>Bridging the gap between <strong>Biological Systems</strong> and <strong>Modern Engineering</strong>.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Hire Me</a>
+                        <a href="#projects" class="btn btn-outline">My Work</a>
+                    </div>
+                </div>
+                <div class="hero-img-box">
+                    <img src="ashan.jpg" alt="Profile" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">University Student | Biomedical Enthusiast | Researcher</p>
+            
+            <div class="grid-cards">
+                <div class="feature-card">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h3>Education</h3>
+                    <p>Undergraduate at <strong>University of Gampaha Wickramarachchi Indigenous Medicine</strong>. Faculty of Indigenous Health Science and Technology.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-dna"></i>
+                    <h3>My Passion</h3>
+                    <p>Specialized in the biological side of technology: <strong>Biomechanics</strong>, <strong>Biomaterials</strong>, and <strong>Biochemistry</strong>.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Degree</h3>
+                    <p>Bachelor of Health Science Honours in <strong>Biomedical Technology</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mandatory Competencies -->
+    <section id="competencies" style="background: rgba(30, 41, 59, 0.4);">
+        <div class="container">
+            <h2 class="section-title">Mandatory Competencies</h2>
+            <p class="section-subtitle">Core skills and areas of expertise acquired through academic and practical experience.</p>
+            
+            <div class="tag-container">
+                <div class="tag">Tissue Culture</div>
+                <div class="tag">Biomedical Science</div>
+                <div class="tag">Chemistry</div>
+                <div class="tag">ICT & Databases</div>
+                <div class="tag">Biomedical Image Processing</div>
+                <div class="tag">Zoology</div>
+                <div class="tag">Anatomy & Physiology</div>
+                <div class="tag">Human Biology</div>
+            </div>
+
+            <div class="grid-cards" style="margin-top: 50px;">
+                <div class="feature-card">
+                    <i class="fa-solid fa-computer"></i>
+                    <h3>IT Skills</h3>
+                    <p>Information & Communication Technology, Database Management, and Computer Graphics.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-flask"></i>
+                    <h3>Lab Skills</h3>
+                    <p>Experienced in Tissue Culture labs, Chemical analysis, and biological sample handling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Recent Projects</h2>
+            <p class="section-subtitle">Showcasing innovation in healthcare technology and robotics.</p>
+            
+            <div class="grid-cards">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3>Robotic Competitions</h3>
+                        <p>Participated in advanced robotic challenges, designing automated systems for precision tasks.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3>Wearable Health Watch</h3>
+                        <p>Development of a smart wearable device for real-time health monitoring and vitals tracking.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-activity"></i>
+                        </div>
+                        <h3>ECG Measurement</h3>
+                        <p>Built a portable ECG measurement system for analyzing heart rhythms and electrical activity.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-hand-holding-medical"></i>
+                        </div>
+                        <h3>Hand-on Device</h3>
+                        <p>A practical biomedical device designed for assisting with specific therapeutic or diagnostic tasks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Feedback Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a project in mind or want to give feedback?</p>
+            
+            <div class="contact-grid">
+                <!-- Info -->
+                <div class="contact-info-card">
+                    <h3>Contact Info</h3>
+                    <div style="margin-top: 30px;">
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>0740545805</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>kavishkaashan636@gmail.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Walawwaththahena, Eluwanagamgoda, Pelmadulla</span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16mBMtDEFh/" target="_blank" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://github.com/ashan123276" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <form class="feedback-form" action="mailto:kavishkaashan636@gmail.com" method="post" enctype="text/plain">
+                    <h3 style="margin-bottom: 20px; color: var(--accent-yellow);">Send Feedback</h3>
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Your Message or Feedback..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 H.G.A.K. Handpangoda. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Biomedical Technology Portfolio</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span><i class="fa-solid fa-robot"></i> Assistant</span>
+                <i class="fa-solid fa-times" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-message">
+                    Hi! I'm Handpangoda's virtual assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chatbot Functionality
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const chatBody = document.getElementById('chatBody');
+            const messageText = input.value.trim();
+
+            if (messageText === "") return;
+
+            // Add User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-message';
+            userDiv.textContent = messageText;
+            chatBody.appendChild(userDiv);
+
+            input.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Simulate Bot Response
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-message';
+                
+                // Simple logic for responses
+                const lowerMsg = messageText.toLowerCase();
+                if(lowerMsg.includes('cv') || lowerMsg.includes('resume')) {
+                    botDiv.textContent = "You can download my CV using the button in the navigation bar!";
+                } else if (lowerMsg.includes('project')) {
+                    botDiv.textContent = "I have worked on Robotic competitions, Health Watches, and ECG devices. Scroll up to the Projects section to see more.";
+                } else if (lowerMsg.includes('contact') || lowerMsg.includes('email')) {
+                    botDiv.textContent = "You can reach me at kavishkaashan636@gmail.com.";
+                } else {
+                    botDiv.textContent = "Thanks for your message! I'm currently offline, but please use the contact form to reach me directly.";
+                }
+
+                chatBody.appendChild(botDiv);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
+        
+        // Mobile Menu Toggle (Simplified)
+        document.querySelector('.hamburger').addEventListener('click', () => {
+           const nav = document.querySelector('.nav-links');
+           if(nav.style.display === 'flex') {
+               nav.style.display = 'none';
+           } else {
+               nav.style.display = 'flex';
+               nav.style.flexDirection = 'column';
+               nav.style.position = 'absolute';
+               nav.style.top = '70px';
+               nav.style.right = '0';
+               nav.style.background = '#1e293b';
+               nav.style.width = '100%';
+               nav.style.padding = '20px';
+               nav.style.zIndex = '999';
+           }
+        });
+    </script>
+</body>
+</html>
